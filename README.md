@@ -5,9 +5,7 @@
 > updated for OpenCode >= 2.4.4 (effect 4.1.0 / `@opencode/plugin` SDK) and the current
 > theme token API. See [Fork Maintenance](#fork-maintenance) for install and release details.
 
-[![npm version](https://img.shields.io/npm/v/%40ndom91/opencode-hud?style=flat-square&logo=npm&logoColor=white&label=npm)](https://www.npmjs.com/package/@ndom91/opencode-hud)
-[![npm downloads](https://img.shields.io/npm/dw/%40ndom91/opencode-hud?style=flat-square&logo=npm&logoColor=white&label=downloads)](https://www.npmjs.com/package/@ndom91/opencode-hud)
-[![license](https://img.shields.io/github/license/ndom91/opencode-hud?style=flat-square&label=license)](./LICENSE)
+[![license](https://img.shields.io/github/license/rombat/opencode-hud?style=flat-square&label=license)](./LICENSE)
 [![OpenCode 2 plugin](https://img.shields.io/badge/OpenCode2-%20plugin-5E5CE6?style=flat-square)](https://opencode.ai)
 
 OpenCode 2 plugin that displays a persistent status HUD below the text input in
@@ -23,7 +21,7 @@ Add it to the `plugins` array in `~/.config/opencode/cli.json`, for example:
 ```json
 {
   "plugins": [
-    "@ndom91/opencode-hud"
+    "rombat/opencode-hud"
   ]
 }
 ```
@@ -69,7 +67,7 @@ package options in `~/.config/opencode/cli.json`:
 {
   "plugins": [
     {
-      "package": "@ndom91/opencode-hud",
+      "package": "rombat/opencode-hud",
       "options": {
         "agents": false,
         "cache": true,
@@ -174,11 +172,12 @@ against the installed `@opencode/plugin` runtime types if making changes.
 
 ## Fork Maintenance
 
-This fork is maintained at **`codatr0n/opencode-hud`**. Remotes in the working clone:
+This fork is maintained at **`rombat/opencode-hud`**, based on `codatr0n/opencode-hud`. Remotes in the working clone:
 
 | Remote | URL | Purpose |
 | --- | --- | --- |
-| `origin` | `https://github.com/codatr0n/opencode-hud` | Push target, release tags, installs |
+| `fork` | `https://github.com/rombat/opencode-hud` | Push target, release tags, installs |
+| `origin` | `https://github.com/codatr0n/opencode-hud` | Parent fork; fetch and pull requests |
 | `upstream` | `https://github.com/ndom91/opencode-hud` | Original project (currently dormant); fetch only |
 
 ### Installing this fork
@@ -186,17 +185,17 @@ This fork is maintained at **`codatr0n/opencode-hud`**. Remotes in the working c
 On any machine:
 
 ```sh
-opencode plugin add codatr0n/opencode-hud
+opencode plugin add rombat/opencode-hud
 ```
 
 or in `opencode.jsonc` / `cli.json`:
 
 ```jsonc
-{ "plugins": ["codatr0n/opencode-hud"] }
+{ "plugins": ["rombat/opencode-hud"] }
 ```
 
 For day-to-day development on the maintainer machine, point the config at the local
-clone instead (`"plugins": ["/Users/funk/code/opencode-hud"]`) — the server watches and
+clone instead (`"plugins": ["/path/to/opencode-hud"]`) — the server watches and
 hot-reloads it, and the TUI picks up changes on next session start.
 
 ### Bumping and releasing
@@ -208,12 +207,12 @@ hot-reloads it, and the TUI picks up changes on next session start.
    ```sh
    git commit -am "chore: release <version>"
    git tag -a v<version> -m "<summary>"
-   git push origin main --follow-tags
+   git push fork main --follow-tags
    ```
 4. Publish the GitHub release (the `--target` flag is required because the tag is fork
    local):
    ```sh
-   gh release create v<version> -R codatr0n/opencode-hud --target main \
+   gh release create v<version> -R rombat/opencode-hud --target main \
      --title "<version>" --notes "<changes>"
    ```
 
